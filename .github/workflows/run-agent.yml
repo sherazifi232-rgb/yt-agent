@@ -20,7 +20,7 @@ jobs:
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node agent.mjs
-      - name: Voice Note Banao
+      - name: edge-tts --voice en-US-ChristopherNeural --file plan.txt --write-media voice.mp3
         run: |
           pip install edge-tts
           edge-tts --voice ur-PK-AsadNeural --file plan.txt --write-media voice.mp3
