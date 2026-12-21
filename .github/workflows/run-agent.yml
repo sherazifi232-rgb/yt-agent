@@ -20,10 +20,10 @@ jobs:
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node agent.mjs
-      - name: edge-tts --voice en-US-ChristopherNeural --file plan.txt --write-media voice.mp3
+      - name: Voice Note Banao
         run: |
-          pip install edge-tts
-          edge-tts --voice ur-PK-AsadNeural --file plan.txt --write-media voice.mp3
+          pip install -q edge-tts
+          edge-tts --voice en-US-ChristopherNeural --file plan.txt --write-media voice.mp3
       - name: Save Karo
         run: |
           git config user.name "yt-agent-bot"
