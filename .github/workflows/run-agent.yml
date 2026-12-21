@@ -20,9 +20,14 @@ jobs:
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node agent.mjs
-      - run: |
+      - name: Voice Note Banao
+        run: |
+          pip install edge-tts
+          edge-tts --voice ur-PK-AsadNeural --file plan.txt --write-media voice.mp3
+      - name: Save Karo
+        run: |
           git config user.name "yt-agent-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add plan.txt
-          git diff --staged --quiet || git commit -m "Update plan.txt"
+          git add plan.txt voice.mp3
+          git diff --staged --quiet || git commit -m "Update report and voice"
           git push
